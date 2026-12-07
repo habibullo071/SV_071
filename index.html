@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qodirov Xabibullo — CV / Rezyume</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    /**
+     * Tailwind configuration matching exact palette and condensed/UI font tokens.
+     */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#f3ede2",
+            ink: "#2b2724",
+            terracotta: "#c24d2c",
+          },
+          fontFamily: {
+            display: ["Oswald", "sans-serif"],
+            sans: ["Plus Jakarta Sans", "Inter", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base page canvas and typography */
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background-color: #e4ddd0;
+      color: #2b2724;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Timeline vertical connecting rail behind year boxes */
+    .timeline-rail {
+      position: relative;
+    }
+
+    .timeline-rail::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      bottom: 14px;
+      left: 84px;
+      width: 1.5px;
+      background-color: #2b2724;
+      z-index: 0;
+    }
+
+    @media (max-width: 639px) {
+      .timeline-rail::before {
+        left: 72px;
+      }
+    }
+
+    /* Clean single-row contact bar behavior */
+    .contact-single-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    /* Print optimization for A4 export */
+    @media print {
+      body {
+        background-color: #f3ede2 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .cv-sheet {
+        width: 820px !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        margin: 0 auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-4 px-2 sm:py-7 sm:px-5 flex flex-col items-center">
+
+  <!-- Non-intrusive top utility bar (hidden in print) -->
+  <div class="no-print w-full max-w-[820px] mb-3 flex flex-wrap items-center justify-between gap-2 bg-ink text-cream px-4 py-2 rounded-xl border border-ink">
+    <div class="flex items-center gap-2 text-xs sm:text-[13px]">
+      <span class="font-semibold">Rasm qo‘shish:</span>
+      <label
+        for="photoInput"
+        class="px-2.5 py-1 rounded-md bg-cream text-ink font-bold cursor-pointer hover:opacity-90 transition"
+      >
+        Rasm tanlash
+      </label>
+      <input id="photoInput" type="file" accept="image/*" class="hidden" />
+      <span class="text-cream/75 hidden sm:inline">yoki rasm ramkasiga bosing</span>
+    </div>
+    <button
+      id="printBtn"
+      type="button"
+      class="px-3.5 py-1.5 rounded-lg bg-terracotta text-cream text-xs sm:text-[13px] font-bold hover:opacity-90 transition cursor-pointer"
+    >
+      PDF / Chop etish
+    </button>
+  </div>
+
+  <!-- Main A4 Resume Sheet (820px width) -->
+  <main class="cv-sheet w-full max-w-[820px] bg-cream text-ink border-2 border-ink shadow-2xl overflow-hidden">
+    <!-- ==================== 1. TOP HEADER SECTION ==================== -->
+    <header class="grid grid-cols-1 md:grid-cols-[235px_1fr] border-b-2 border-ink">
+      <!-- Left Portrait Column (~235px) -->
+      <div class="border-b-2 md:border-b-0 md:border-r-2 border-ink p-2.5 bg-cream flex flex-col">
+        <!-- Top dark charcoal bar -->
+        <div class="w-full h-2 bg-ink mb-2"></div>
+        <!-- Terracotta Portrait Frame (#c24d2c) -->
+        <div
+          id="photoFrame"
+          title="Rasm yuklash uchun bosing"
+          class="relative w-full h-[175px] bg-terracotta border-[1.5px] border-ink overflow-hidden flex items-end justify-center cursor-pointer group"
+        >
+          <img
+            id="portraitImg"
+            src=""
+            alt="Qodirov Xabibullo"
+            class="w-full h-full object-cover object-top hidden"
+          />
+
+          <!-- Clean Neutral Silhouette Placeholder -->
+          <div id="portraitPlaceholder" class="w-full h-full flex flex-col items-center justify-end relative">
+            <svg viewBox="0 0 200 210" class="w-40 h-44 select-none" aria-hidden="true">
+              <!-- Shoulders / Collar -->
+              <path d="M32 210 C32 168, 64 152, 100 152 C136 152, 168 168, 168 210 Z" fill="#f3ede2" stroke="#2b2724" stroke-width="2.5" />
+              <path d="M77 154 L100 184 L123 154" fill="none" stroke="#2b2724" stroke-width="2.5" />
+              <!-- Neck -->
+              <rect x="85" y="122" width="30" height="36" rx="10" fill="#e9c5ab" stroke="#2b2724" stroke-width="2" />
+              <!-- Head -->
+              <path d="M62 76 C62 42, 138 42, 138 76 C138 114, 122 138, 100 138 C78 138, 62 114, 62 76 Z" fill="#f2d3bc" stroke="#2b2724" stroke-width="2.5" />
+              <!-- Beanie Cap -->
+              <path d="M58 76 C56 36, 76 18, 100 18 C124 18, 144 36, 142 76 C130 62, 70 62, 58 76 Z" fill="#2b2724" />
+              <!-- Facial Features -->
+              <path d="M74 79 Q83 75 91 79" fill="none" stroke="#2b2724" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M109 79 Q117 75 126 79" fill="none" stroke="#2b2724" stroke-width="2.4" stroke-linecap="round" />
+              <circle cx="83" cy="88" r="3" fill="#2b2724" />
+              <circle cx="117" cy="88" r="3" fill="#2b2724" />
+              <path d="M100 87 L97 102 L103 104" fill="none" stroke="#2b2724" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M90 116 Q100 121 110 116" fill="none" stroke="#2b2724" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            <span class="no-print absolute bottom-1.5 right-1.5 bg-ink/85 text-cream text-[10px] font-semibold px-2 py-0.5 rounded opacity-85 group-hover:opacity-100 transition">
+              + Rasm
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Header Column -->
+      <div class="flex flex-col justify-between min-w-0">
+        <!-- Top Terracotta Strip -->
+        <div class="w-full h-3 bg-terracotta border-b-[1.5px] border-ink"></div>
+
+        <!-- Name & Subheading -->
+        <div class="px-5 py-3.5 flex-1 flex flex-col justify-center">
+          <h1 class="font-display text-[36px] sm:text-[44px] font-bold uppercase tracking-[0.015em] leading-[1.02] text-ink">
+            QODIROV XABIBULLO
+          </h1>
+          <p class="font-display text-[17px] sm:text-[20px] font-bold uppercase tracking-[0.04em] text-terracotta mt-1 leading-tight">
+            FRONTEND DEVELOPER VA LOGIST
+          </p>
+        </div>
+
+        <!-- Single-Row Contact Bar -->
+        <div class="border-t-2 border-ink px-3.5 sm:px-4 py-2.5 overflow-x-auto">
+          <div class="contact-single-row text-[11px] sm:text-[11.5px] font-bold text-ink">
+            <!-- Phone -->
+            <div class="inline-flex items-center gap-1.5 shrink-0">
+              <span class="inline-flex items-center justify-center w-[18px] h-[18px] rounded-full bg-ink text-cream shrink-0" aria-hidden="true">
+                <svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" />
+                </svg>
+              </span>
+              <span>91 175 22 60</span>
+            </div>
+
+            <!-- Email -->
+            <div class="inline-flex items-center gap-1.5 shrink-0">
+              <span class="inline-flex items-center justify-center w-[18px] h-[18px] rounded-full bg-ink text-cream shrink-0" aria-hidden="true">
+                <svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                </svg>
+              </span>
+              <span>habibulloqodirov2006@gmail.com</span>
+            </div>
+
+            <!-- Location -->
+            <div class="inline-flex items-center gap-1.5 shrink-0">
+              <span class="inline-flex items-center justify-center w-[18px] h-[18px] rounded-full bg-ink text-cream shrink-0" aria-hidden="true">
+                <svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1114.5 9 2.5 2.5 0 0112 11.5z" />
+                </svg>
+              </span>
+              <span>YAKKASAROY, TOSHKENT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 2. MAIN TWO-COLUMN BODY (34% / 66%) ==================== -->
+    <section class="grid grid-cols-1 md:grid-cols-[34%_66%] border-b-2 border-ink">
+      <!-- LEFT COLUMN: MAQSAD + KO'NIKMALAR -->
+      <div class="border-b-2 md:border-b-0 md:border-r-2 border-ink flex flex-col">
+        <!-- MAQSAD -->
+        <div class="p-4 border-b-2 border-ink flex-1">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <span class="w-2.5 h-6 bg-ink inline-block shrink-0"></span>
+            <h2 class="font-display text-[21px] font-bold uppercase tracking-wide leading-none">
+              MAQSAD
+            </h2>
+          </div>
+          <p class="text-[12.5px] leading-[1.52] font-medium text-ink">
+            Zamonaviy frontend texnologiyalar va logistika jarayonlarini boshqarish tajribamni birlashtirib, foydalanuvchilar uchun qulay interfeyslar yaratish va yetkazib berish samaradorligini oshirish.
+          </p>
+        </div>
+
+        <!-- KO'NIKMALAR -->
+        <div class="p-4">
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-2.5 h-6 bg-terracotta inline-block shrink-0"></span>
+            <h2 class="font-display text-[21px] font-bold uppercase tracking-wide leading-none">
+              KO‘NIKMALAR
+            </h2>
+          </div>
+
+          <!-- 2-Column Rounded Pill Grid -->
+          <div class="grid grid-cols-2 gap-2">
+            <div class="border-[1.5px] border-ink rounded-full py-1 px-2 text-center text-[12px] font-bold bg-cream">
+              HTML
+            </div>
+            <div class="border-[1.5px] border-ink rounded-full py-1 px-2 text-center text-[12px] font-bold bg-cream">
+              CSS
+            </div>
+            <div class="border-[1.5px] border-ink rounded-full py-1 px-2 text-center text-[12px] font-bold bg-cream">
+              SASS
+            </div>
+            <div class="border-[1.5px] border-ink rounded-full py-1 px-2 text-center text-[12px] font-bold bg-cream">
+              JavaScript
+            </div>
+            <div class="border-[1.5px] border-ink rounded-full py-1 px-2 text-center text-[12px] font-bold bg-cream">
+              React
+            </div>
+            <div class="border-[1.5px] border-ink rounded-full py-1 px-2 text-center text-[12px] font-bold bg-cream">
+              Python
+            </div>
+          </div>
+
+          <!-- Wide Split Bordered Box -->
+          <div class="mt-2.5 border-[1.5px] border-ink rounded-2xl grid grid-cols-2 divide-x-[1.5px] divide-ink text-center text-[11px] font-bold bg-cream">
+            <div class="px-2 py-1.5 leading-tight flex items-center justify-center">
+              Update department
+            </div>
+            <div class="px-2 py-1.5 leading-tight flex items-center justify-center">
+              Dispatch department
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: TAJRIBA -->
+      <div class="p-4 sm:px-5">
+        <div class="flex items-center gap-2.5 mb-3.5">
+          <span class="w-2.5 h-6 bg-terracotta inline-block shrink-0"></span>
+          <h2 class="font-display text-[21px] font-bold uppercase tracking-wide leading-none">
+            TAJRIBA
+          </h2>
+        </div>
+
+        <div class="timeline-rail space-y-4">
+          <!-- Entry 1 -->
+          <article class="relative grid grid-cols-[80px_1fr] sm:grid-cols-[94px_1fr] items-start gap-3">
+            <div class="relative z-10 flex items-center justify-between pt-0.5">
+              <span class="w-[66px] sm:w-[76px] text-center border-[1.5px] border-ink bg-cream py-0.5 text-[10.5px] font-bold">
+                2022-23
+              </span>
+              <span class="w-2.5 h-2.5 bg-ink inline-block shrink-0"></span>
+            </div>
+            <div>
+              <h3 class="text-[14px] font-extrabold leading-tight">
+                Digital City, Andijan
+              </h3>
+              <p class="text-[12.5px] font-bold text-ink/90 mb-1">
+                Frontend dasturlash tinglovchisi
+              </p>
+              <ul class="space-y-1 text-[12px] leading-[1.4] font-medium">
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-terracotta mt-1.5 shrink-0"></span>
+                  <span>HTML, CSS, SASS, JavaScript va React bo’yicha intensiv o’quvni tamomlaganman</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-terracotta mt-1.5 shrink-0"></span>
+                  <span>Moslashuvchan foydalanuvchi interfeyslari va amaliy veb-ilovalar yaratganman</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Entry 2 -->
+          <article class="relative grid grid-cols-[80px_1fr] sm:grid-cols-[94px_1fr] items-start gap-3">
+            <div class="relative z-10 flex items-center justify-between pt-0.5">
+              <span class="w-[66px] sm:w-[76px] text-center border-[1.5px] border-ink bg-cream py-0.5 text-[10.5px] font-bold">
+                2024-25
+              </span>
+              <span class="w-2.5 h-2.5 bg-terracotta inline-block shrink-0"></span>
+            </div>
+            <div>
+              <h3 class="text-[14px] font-extrabold leading-tight">
+                ROYCE LLC
+              </h3>
+              <p class="text-[12.5px] font-bold text-ink/90 mb-1">
+                Update mutaxassisi
+              </p>
+              <ul class="space-y-1 text-[12px] leading-[1.4] font-medium">
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-terracotta mt-1.5 shrink-0"></span>
+                  <span>Yuklarni kuzatish va logistika tizimlarida yuk holatlarini yangilash</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-terracotta mt-1.5 shrink-0"></span>
+                  <span>Hujjatlarni tekshirish va yetkazib berish yozuvlarini aniq yuritish</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-terracotta mt-1.5 shrink-0"></span>
+                  <span>Haydovchilar va dispatcherlar o’rtasida holat yangilanishlarini muvofiqlashtirish</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Entry 3 -->
+          <article class="relative grid grid-cols-[80px_1fr] sm:grid-cols-[94px_1fr] items-start gap-3">
+            <div class="relative z-10 flex items-center justify-between pt-0.5">
+              <span class="w-[66px] sm:w-[76px] text-center border-[1.5px] border-ink bg-cream py-0.5 text-[10.5px] font-bold">
+                2025-Hozir
+              </span>
+              <span class="w-2.5 h-2.5 bg-ink inline-block shrink-0"></span>
+            </div>
+            <div>
+              <h3 class="text-[14px] font-extrabold leading-tight">
+                ROYCE LLC
+              </h3>
+              <p class="text-[12.5px] font-bold text-ink/90 mb-1">
+                Dispatcherlik mutaxassisi
+              </p>
+              <ul class="space-y-1 text-[12px] leading-[1.4] font-medium">
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-terracotta mt-1.5 shrink-0"></span>
+                  <span>Yuk jo’natish operatsiyalarini boshqarish va haydovchilar bilan yuklarni muvofiqlashtirish</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-terracotta mt-1.5 shrink-0"></span>
+                  <span>Tranzit jadvallarini nazorat qilish, yo’nalishni optimallashtirish va o’z vaqtida yetkazish</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-terracotta mt-1.5 shrink-0"></span>
+                  <span>Yetkazib berish masalalarini hal etish uchun brokerlar va mijozlar bilan aloqa qilish</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. BOTTOM THREE-COLUMN GRID (1fr / 1fr / 0.95fr) ==================== -->
+    <section class="grid grid-cols-1 md:grid-cols-[1fr_1fr_0.95fr]">
+      <!-- COLUMN 1: TA'LIM (Dark Header) -->
+      <div class="border-b-2 md:border-b-0 md:border-r-2 border-ink">
+        <div class="bg-ink text-cream px-4 py-2">
+          <h2 class="font-display text-[19px] font-bold uppercase tracking-wide leading-tight">
+            TA'LIM
+          </h2>
+        </div>
+
+        <div class="p-4 space-y-3.5">
+          <div class="flex items-start gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-terracotta mt-1 shrink-0"></span>
+            <div>
+              <p class="text-[12.5px] font-extrabold leading-snug">
+                Umumiy o'rta ta'lim maktabi
+              </p>
+              <p class="text-[11.5px] font-medium text-ink/85 mt-0.5">
+                2013-yilda boshlangan
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-terracotta mt-1 shrink-0"></span>
+            <div>
+              <p class="text-[12.5px] font-extrabold leading-snug">
+                Umumiy o'rta ta'lim maktabi
+              </p>
+              <p class="text-[11.5px] font-medium text-ink/85 mt-0.5">
+                2024-yilda tamomlangan
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMN 2: TA'LIM (Terracotta Header) -->
+      <div class="border-b-2 md:border-b-0 md:border-r-2 border-ink">
+        <div class="bg-terracotta text-cream px-4 py-2">
+          <h2 class="font-display text-[19px] font-bold uppercase tracking-wide leading-tight">
+            TA'LIM
+          </h2>
+        </div>
+
+        <div class="p-4 space-y-3.5">
+          <div class="flex items-start gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-ink mt-1 shrink-0"></span>
+            <div>
+              <p class="text-[12.5px] font-extrabold leading-snug">
+                Xalqaro moliya va texnologiyalar maktabi
+              </p>
+              <p class="text-[11.5px] font-medium text-ink/85 mt-0.5">
+                2024-yilda boshlangan
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-ink mt-1 shrink-0"></span>
+            <div>
+              <p class="text-[12.5px] font-extrabold leading-snug">
+                Xalqaro moliya va texnologiyalar maktabi
+              </p>
+              <p class="text-[11.5px] font-medium text-ink/85 mt-0.5">
+                2030-yilda tugallanadi
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMN 3: TILLAR (Dark Header) -->
+      <div>
+        <div class="bg-ink text-cream px-4 py-2">
+          <h2 class="font-display text-[19px] font-bold uppercase tracking-wide leading-tight">
+            TILLAR
+          </h2>
+        </div>
+
+        <div class="p-4 space-y-3">
+          <!-- O'zbek tili (~92%) -->
+          <div>
+            <div class="text-[12.5px] font-extrabold mb-1">
+              O'zbek tili
+            </div>
+            <div class="w-full h-[11px] border-[1.5px] border-ink rounded-full p-[1.5px] bg-cream">
+              <div
+                class="h-full rounded-full bg-terracotta"
+                style="width: 92%;"
+                role="progressbar"
+                aria-valuenow="92"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Ingliz tili (80%) -->
+          <div>
+            <div class="text-[12.5px] font-extrabold mb-1">
+              Ingliz tili
+            </div>
+            <div class="w-full h-[11px] border-[1.5px] border-ink rounded-full p-[1.5px] bg-cream">
+              <div
+                class="h-full rounded-full bg-terracotta"
+                style="width: 80%;"
+                role="progressbar"
+                aria-valuenow="80"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Rus tili (30%) -->
+          <div>
+            <div class="text-[12.5px] font-extrabold mb-1">
+              Rus tili
+            </div>
+            <div class="w-full h-[11px] border-[1.5px] border-ink rounded-full p-[1.5px] bg-cream">
+              <div
+                class="h-full rounded-full bg-terracotta"
+                style="width: 30%;"
+                role="progressbar"
+                aria-valuenow="30"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * Handles interactive portrait upload and clean A4 print trigger.
+     */
+    (function initResumeUI() {
+      try {
+        const photoInput = document.getElementById("photoInput");
+        const photoFrame = document.getElementById("photoFrame");
+        const portraitImg = document.getElementById("portraitImg");
+        const portraitPlaceholder = document.getElementById("portraitPlaceholder");
+        const printBtn = document.getElementById("printBtn");
+
+        if (photoFrame && photoInput) {
+          photoFrame.addEventListener("click", function () {
+            photoInput.click();
+          });
+
+          photoInput.addEventListener("change", function (event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (loadEvent) {
+              if (portraitImg && portraitPlaceholder && loadEvent.target) {
+                portraitImg.src = loadEvent.target.result;
+                portraitImg.classList.remove("hidden");
+                portraitPlaceholder.classList.add("hidden");
+              }
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        if (printBtn) {
+          printBtn.addEventListener("click", function () {
+            window.print();
+          });
+        }
+      } catch (error) {
+        console.error("Resume initialization error:", error);
+      }
+    })();
+  </script>
+</body>
+</html>
